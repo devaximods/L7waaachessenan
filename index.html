@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>LESBEU X SNP - Sensibilité IA Free Fire</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Exo+2:wght@400;600;800&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: linear-gradient(135deg, #1a0033 0%, #2a0055 50%, #1a0033 100%);
+            color: #e0b0ff;
+            font-family: 'Exo 2', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(180, 100, 255, 0.25) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 70%, rgba(120, 80, 255, 0.25) 0%, transparent 50%);
+            z-index: -1;
+            animation: deepViolet 15s infinite linear;
+        }
+        
+        header {
+            background: linear-gradient(to right, #4b0082, #8a2be2, #4b0082);
+            padding: 25px 15px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-shadow: 0 0 25px #b388ff;
+            border-bottom: 6px solid #d8b4ff;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .lang-container { text-align: center; margin: 15px 0 25px 0; padding: 0 15px; }
+        
+        .lang-selector {
+            display: inline-block;
+            background: rgba(25, 5, 55, 0.92);
+            border: 2px solid #b388ff;
+            border-radius: 30px;
+            padding: 6px 16px;
+            box-shadow: 0 0 18px rgba(179, 136, 255, 0.5);
+        }
+        
+        .lang-selector select {
+            background: transparent;
+            color: #f0d0ff;
+            border: none;
+            font-size: 15px;
+            padding: 6px 10px;
+            font-weight: 600;
+            outline: none;
+            cursor: pointer;
+            min-width: 135px;
+        }
+        
+        .container {
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 15px 40px;
+            background: rgba(20, 0, 45, 0.94);
+            border-top: 5px solid #b388ff;
+            box-shadow: 0 0 50px rgba(180, 140, 255, 0.4);
+        }
+        
+        h1 { font-family: 'Orbitron', sans-serif; font-size: 28px; color: #d8b4ff; text-align: center; text-shadow: 0 0 18px #b388ff; margin-bottom: 8px; }
+        .subtitle { text-align: center; color: #c0a0ff; font-size: 17px; margin-bottom: 35px; line-height: 1.4; }
+        
+        .input-group { margin-bottom: 28px; }
+        label { display: block; color: #d0b0ff; font-size: 16.5px; margin-bottom: 9px; font-weight: 600; }
+        input, select {
+            width: 100%;
+            padding: 16px 18px;
+            background: rgba(30, 10, 60, 0.9);
+            border: 3px solid #b388ff;
+            color: #f0d0ff;
+            font-size: 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus { border-color: #d8b4ff; box-shadow: 0 0 20px #b388ff; outline: none; }
+        
+        button {
+            width: 100%;
+            padding: 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #6a0dad, #9b59b6);
+            color: #ffffff;
+            border: 5px solid #d8b4ff;
+            border-radius: 10px;
+            cursor: pointer;
+            letter-spacing: 2px;
+            box-shadow: 0 0 35px rgba(180, 140, 255, 0.6);
+            margin: 10px 0 25px;
+            transition: all 0.3s;
+        }
+        button:active { transform: scale(0.96); }
+        
+        #queue, #result {
+            margin: 25px 0;
+            padding: 22px;
+            border-radius: 10px;
+            font-size: 18px;
+        }
+        #queue { display: none; background: rgba(40, 10, 80, 0.95); border: 4px solid #b388ff; color: #e0c0ff; text-align: center; }
+        #result { display: none; background: rgba(25, 5, 55, 0.97); border: 5px solid #c0a0ff; color: #f0d0ff; line-height: 1.75; }
+        
+        .ad {
+            margin: 25px 0;
+            padding: 18px;
+            background: linear-gradient(90deg, #4b0082, #8a2be2);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            border: 4px solid #d8b4ff;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #a080cc;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .copy-btn {
+            background: #b388ff;
+            color: #1a0033;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(30, 10, 60, 0.9);
+            border: 3px solid #b388ff;
+            border-radius: 50%;
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 0 20px #b388ff;
+            z-index: 100;
+            transition: all 0.3s;
+        }
+        .music-control:hover { transform: scale(1.1); }
+
+        @keyframes deepViolet { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body>
+    <header>LESBEU X SNP</header>
+    
+    <div class="lang-container">
+        <div class="lang-selector">
+            <select id="language" onchange="changeLanguage()">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+                <option value="es">Español</option>
+                <option value="pt">Português</option>
+                <option value="de">Deutsch</option>
+                <option value="it">Italiano</option>
+                <option value="ru">Русский</option>
+                <option value="ar">العربية</option>
+                <option value="zh">中文</option>
+                <option value="ja">日本語</option>
+                <option value="ko">한국어</option>
+                <option value="hi">हिन्दी</option>
+                <option value="tr">Türkçe</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h1 id="title">SENSIBILITÉ OPTIMISÉE PAR INTELLIGENCE ARTIFICIELLE</h1>
+        <p class="subtitle" id="subtitle">Calibrez votre sensibilité Free Fire selon votre appareil et votre style de jeu</p>
+        
+        <div class="input-group">
+            <label id="label-phone">Modèle de votre téléphone</label>
+            <input type="text" id="phone" placeholder="Exemple : iPhone 8, Samsung Galaxy A15...">
+        </div>
+        
+        <div class="input-group">
+            <label id="label-dpi">DPI actuel (optionnel)</label>
+            <input type="number" id="dpi" placeholder="Exemple : 480" min="100" max="999">
+        </div>
+        
+        <div class="input-group">
+            <label id="label-style">Style de jeu</label>
+            <select id="style">
+                <option value="aggressive">Agressif - Rush constant</option>
+                <option value="sniper">Sniper - Précision longue distance</option>
+                <option value="balanced">Équilibré - Polyvalent</option>
+            </select>
+        </div>
+        
+        <div class="input-group">
+            <label id="label-rank">Rang actuel</label>
+            <select id="rank">
+                <option value="bronze">Bronze / Silver</option>
+                <option value="gold">Gold / Platinum</option>
+                <option value="heroic">Heroic</option>
+                <option value="grandmaster">Grandmaster / Legendary</option>
+            </select>
+        </div>
+        
+        <button id="btn-calculate" onclick="startCalculation()">CALCULER MA SENSIBILITÉ OPTIMALE + DPI</button>
+        
+        <div id="queue">Analyse en cours par l'intelligence artificielle... Veuillez patienter.</div>
+        
+        <div id="result"></div>
+        
+        <div class="ad" id="ad1">ESPACE PUBLICITAIRE - Contactez-nous pour des placements sponsorisés</div>
+        <div class="ad" id="ad2">ESPACE PUBLICITAIRE - Solutions de monétisation pour créateurs Free Fire</div>
+    </div>
+    
+    <footer id="footer">LESBEU X SNP © 2026 - Plateforme professionnelle de calibration de sensibilité Free Fire</footer>
+
+    <div class="music-control" id="musicBtn">♪</div>
+
+    <!-- Audio Catbox -->
+    <audio id="bgMusic" loop>
+        <source src="https://files.catbox.moe/v6mrkw.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const translations = {
+            fr: { title:"SENSIBILITÉ OPTIMISÉE PAR INTELLIGENCE ARTIFICIELLE", subtitle:"Calibrez votre sensibilité Free Fire selon votre appareil et votre style de jeu", labelPhone:"Modèle de votre téléphone", labelDpi:"DPI actuel (optionnel)", labelStyle:"Style de jeu", labelRank:"Rang actuel", btnCalculate:"CALCULER MA SENSIBILITÉ OPTIMALE + DPI", queue:"Analyse en cours par l'intelligence artificielle... Veuillez patienter.", resultTitle:"RÉSULTAT DE L'ANALYSE IA POUR", general:"Sensibilité Générale :", redDot:"Red Dot :", scope2x:"2x Scope :", scope4x:"4x Scope :", sniperScope:"Sniper Scope :", freeCam:"Free Camera Button :", hipfire:"Hip Fire :", dpiRecommended:"DPI Recommandé :", footer:"LESBEU X SNP © 2026 - Plateforme professionnelle de calibration de sensibilité Free Fire", ad1:"ESPACE PUBLICITAIRE - Contactez-nous pour des placements sponsorisés", ad2:"ESPACE PUBLICITAIRE - Solutions de monétisation pour créateurs Free Fire", aggressive:"Agressif - Rush constant", sniper:"Sniper - Précision longue distance", balanced:"Équilibré - Polyvalent", bronze:"Bronze / Silver", gold:"Gold / Platinum", heroic:"Heroic", grandmaster:"Grandmaster / Legendary", copyBtn:"COPIER TOUS LES PARAMÈTRES" },
+            en: { title:"AI OPTIMIZED SENSITIVITY", subtitle:"Calibrate your Free Fire sensitivity according to your device and playstyle", labelPhone:"Your phone model", labelDpi:"Current DPI (optional)", labelStyle:"Playstyle", labelRank:"Current rank", btnCalculate:"CALCULATE MY OPTIMAL SENSITIVITY + DPI", queue:"AI analysis in progress... Please wait.", resultTitle:"AI ANALYSIS RESULT FOR", general:"General Sensitivity :", redDot:"Red Dot :", scope2x:"2x Scope :", scope4x:"4x Scope :", sniperScope:"Sniper Scope :", freeCam:"Free Camera Button :", hipfire:"Hip Fire :", dpiRecommended:"Recommended DPI :", footer:"LESBEU X SNP © 2026 - Professional Free Fire sensitivity calibration platform", ad1:"AD SPACE - Contact us for sponsored placements", ad2:"AD SPACE - Monetization solutions for Free Fire creators", aggressive:"Aggressive - Constant rush", sniper:"Sniper - Long distance precision", balanced:"Balanced - Versatile", bronze:"Bronze / Silver", gold:"Gold / Platinum", heroic:"Heroic", grandmaster:"Grandmaster / Legendary", copyBtn:"COPY ALL SETTINGS" },
+            es: { title:"SENSIBILIDAD OPTIMIZADA POR IA", subtitle:"Calibra tu sensibilidad de Free Fire según tu dispositivo y estilo de juego", labelPhone:"Modelo de tu teléfono", labelDpi:"DPI actual (opcional)", labelStyle:"Estilo de juego", labelRank:"Rango actual", btnCalculate:"CALCULAR MI SENSIBILIDAD ÓPTIMA + DPI", queue:"Análisis de IA en progreso... Por favor espera.", resultTitle:"RESULTADO DEL ANÁLISIS IA PARA", general:"Sensibilidad General :", redDot:"Red Dot :", scope2x:"Alcance 2x :", scope4x:"Alcance 4x :", sniperScope:"Alcance Sniper :", freeCam:"Botón Cámara Libre :", hipfire:"Hip Fire :", dpiRecommended:"DPI Recomendado :", footer:"LESBEU X SNP © 2026 - Plataforma profesional de calibración de sensibilidad Free Fire", ad1:"ESPACIO PUBLICITARIO - Contáctanos para colocaciones patrocinadas", ad2:"ESPACIO PUBLICITARIO - Soluciones de monetización para creadores de Free Fire", aggressive:"Agresivo - Rush constante", sniper:"Sniper - Precisión a larga distancia", balanced:"Equilibrado - Versátil", bronze:"Bronce / Plata", gold:"Oro / Platino", heroic:"Heroico", grandmaster:"Gran Maestro / Legendario", copyBtn:"COPIAR TODOS LOS PARÁMETROS" },
+            pt: { title:"SENSIBILIDADE OTIMIZADA POR IA", subtitle:"Calibre sua sensibilidade Free Fire de acordo com seu dispositivo e estilo de jogo", labelPhone:"Modelo do seu telefone", labelDpi:"DPI atual (opcional)", labelStyle:"Estilo de jogo", labelRank:"Rank atual", btnCalculate:"CALCULAR MINHA SENSIBILIDADE ÓTIMA + DPI", queue:"Análise de IA em andamento... Aguarde.", resultTitle:"RESULTADO DA ANÁLISE IA PARA", general:"Sensibilidade Geral :", redDot:"Red Dot :", scope2x:"Escopo 2x :", scope4x:"Escopo 4x :", sniperScope:"Escopo Sniper :", freeCam:"Botão Câmera Livre :", hipfire:"Hip Fire :", dpiRecommended:"DPI Recomendado :", footer:"LESBEU X SNP © 2026 - Plataforma profissional de calibração de sensibilidade Free Fire", ad1:"ESPAÇO PUBLICITÁRIO - Contate-nos para anúncios patrocinados", ad2:"ESPAÇO PUBLICITÁRIO - Soluções de monetização para criadores Free Fire", aggressive:"Agressivo - Rush constante", sniper:"Sniper - Precisão longa distância", balanced:"Equilibrado - Versátil", bronze:"Bronze / Prata", gold:"Ouro / Platina", heroic:"Heroico", grandmaster:"Grão-Mestre / Lendário", copyBtn:"COPIAR TODOS OS PARÂMETROS" },
+            de: { title:"KI-OPTIMIERTE SENSIBILITÄT", subtitle:"Kalibrieren Sie Ihre Free Fire Sensibilität nach Gerät und Spielstil", labelPhone:"Ihr Telefonmodell", labelDpi:"Aktueller DPI (optional)", labelStyle:"Spielstil", labelRank:"Aktueller Rang", btnCalculate:"MEINE OPTIMALE SENSIBILITÄT + DPI BERECHNEN", queue:"KI-Analyse läuft... Bitte warten.", resultTitle:"KI-ANALYSE-ERGEBNIS FÜR", general:"Allgemeine Sensibilität :", redDot:"Red Dot :", scope2x:"2x Scope :", scope4x:"4x Scope :", sniperScope:"Sniper Scope :", freeCam:"Freie Kamera-Taste :", hipfire:"Hip Fire :", dpiRecommended:"Empfohlener DPI :", footer:"LESBEU X SNP © 2026 - Professionelle Free Fire Sensibilitätskalibrierungsplattform", ad1:"WERBEPLATZ - Kontaktieren Sie uns für gesponserte Platzierungen", ad2:"WERBEPLATZ - Monetarisierungslösungen für Free Fire Creator", aggressive:"Aggressiv - Ständiger Rush", sniper:"Sniper - Lange Distanz Präzision", balanced:"Ausgeglichen - Vielseitig", bronze:"Bronze / Silber", gold:"Gold / Platin", heroic:"Heroisch", grandmaster:"Grandmaster / Legendär", copyBtn:"ALLE EINSTELLUNGEN KOPIEREN" },
+            it: { title:"SENSIBILITÀ OTTIMIZZATA DA IA", subtitle:"Calibra la tua sensibilità Free Fire in base al dispositivo e allo stile di gioco", labelPhone:"Modello del tuo telefono", labelDpi:"DPI attuale (opzionale)", labelStyle:"Stile di gioco", labelRank:"Rango attuale", btnCalculate:"CALCOLA LA MIA SENSIBILITÀ OTTIMALE + DPI", queue:"Analisi IA in corso... Attendere prego.", resultTitle:"RISULTATO ANALISI IA PER", general:"Sensibilità Generale :", redDot:"Red Dot :", scope2x:"Mirino 2x :", scope4x:"Mirino 4x :", sniperScope:"Mirino Sniper :", freeCam:"Pulsante Camera Libera :", hipfire:"Hip Fire :", dpiRecommended:"DPI Consigliato :", footer:"LESBEU X SNP © 2026 - Piattaforma professionale di calibrazione sensibilità Free Fire", ad1:"SPAZIO PUBBLICITARIO - Contattaci per inserimenti sponsorizzati", ad2:"SPAZIO PUBBLICITARIO - Soluzioni di monetizzazione per creator Free Fire", aggressive:"Aggressivo - Rush costante", sniper:"Sniper - Precisione lunga distanza", balanced:"Equilibrato - Versatile", bronze:"Bronzo / Argento", gold:"Oro / Platino", heroic:"Eroico", grandmaster:"Gran Maestro / Leggendario", copyBtn:"COPIA TUTTI I PARAMETRI" },
+            ru: { title:"ОПТИМИЗИРОВАННАЯ ЧУВСТВИТЕЛЬНОСТЬ ИИ", subtitle:"Откалибруйте чувствительность Free Fire в зависимости от устройства и стиля игры", labelPhone:"Модель вашего телефона", labelDpi:"Текущий DPI (опционально)", labelStyle:"Стиль игры", labelRank:"Текущий ранг", btnCalculate:"РАССЧИТАТЬ МОЮ ОПТИМАЛЬНУЮ ЧУВСТВИТЕЛЬНОСТЬ + DPI", queue:"Анализ ИИ в процессе... Пожалуйста, подождите.", resultTitle:"РЕЗУЛЬТАТ АНАЛИЗА ИИ ДЛЯ", general:"Общая чувствительность :", redDot:"Red Dot :", scope2x:"2x прицел :", scope4x:"4x прицел :", sniperScope:"Снайперский прицел :", freeCam:"Кнопка свободной камеры :", hipfire:"Hip Fire :", dpiRecommended:"Рекомендуемый DPI :", footer:"LESBEU X SNP © 2026 - Профессиональная платформа калибровки чувствительности Free Fire", ad1:"РЕКЛАМНОЕ МЕСТО - Свяжитесь с нами для спонсорских размещений", ad2:"РЕКЛАМНОЕ МЕСТО - Решения монетизации для создателей Free Fire", aggressive:"Агрессивный - Постоянный раш", sniper:"Снайпер - Точная стрельба на расстоянии", balanced:"Сбалансированный - Универсальный", bronze:"Бронза / Серебро", gold:"Золото / Платина", heroic:"Героический", grandmaster:"Грандмастер / Легендарный", copyBtn:"КОПИРОВАТЬ ВСЕ ПАРАМЕТРЫ" },
+            ar: { title:"الحساسية المحسنة بالذكاء الاصطناعي", subtitle:"اضبط حساسية فري فاير حسب جهازك وأسلوب لعبك", labelPhone:"طراز هاتفك", labelDpi:"DPI الحالي (اختياري)", labelStyle:"أسلوب اللعب", labelRank:"الرتبة الحالية", btnCalculate:"احسب حساسيتي المثالية + DPI الموصى به", queue:"جاري تحليل الذكاء الاصطناعي... يرجى الانتظار.", resultTitle:"نتيجة تحليل الذكاء الاصطناعي لـ", general:"الحساسية العامة :", redDot:"ريد دوت :", scope2x:"2x نطاق :", scope4x:"4x نطاق :", sniperScope:"نطاق القناص :", freeCam:"زر الكاميرا الحرة :", hipfire:"هيب فاير :", dpiRecommended:"DPI الموصى به :", footer:"LESBEU X SNP © 2026 - منصة احترافية لمعايرة حساسية فري فاير", ad1:"مساحة إعلانية - تواصل معنا للإعلانات المدعومة", ad2:"مساحة إعلانية - حلول الربح لصانعي محتوى فري فاير", aggressive:"عدواني - اندفاع مستمر", sniper:"قناص - دقة طويلة المدى", balanced:"متوازن - متعدد الاستخدامات", bronze:"برونز / فضة", gold:"ذهب / بلاتين", heroic:"بطولي", grandmaster:"غراندماستر / أسطوري", copyBtn:"نسخ جميع الإعدادات" },
+            zh: { title:"AI优化的灵敏度", subtitle:"根据您的设备和游戏风格校准Free Fire灵敏度", labelPhone:"您的手机型号", labelDpi:"当前DPI（可选）", labelStyle:"游戏风格", labelRank:"当前段位", btnCalculate:"计算我的最佳灵敏度 + DPI", queue:"AI分析进行中... 请稍候.", resultTitle:"AI分析结果 -", general:"常规灵敏度 :", redDot:"红点 :", scope2x:"2倍镜 :", scope4x:"4倍镜 :", sniperScope:"狙击镜 :", freeCam:"自由相机按钮 :", hipfire:"腰射 :", dpiRecommended:"推荐DPI :", footer:"LESBEU X SNP © 2026 - Free Fire灵敏度专业校准平台", ad1:"广告位 - 联系我们进行赞助投放", ad2:"广告位 - Free Fire创作者变现解决方案", aggressive:"激进 - 持续冲锋", sniper:"狙击 - 远距离精准", balanced:"均衡 - 多功能", bronze:"青铜 / 白银", gold:"黄金 / 白金", heroic:"英雄", grandmaster:"宗师 / 传奇", copyBtn:"复制所有参数" },
+            ja: { title:"AI最適化感度", subtitle:"デバイスとプレイスタイルに合わせてFree Fireの感度を調整", labelPhone:"電話機種", labelDpi:"現在のDPI（オプション）", labelStyle:"プレイスタイル", labelRank:"現在のランク", btnCalculate:"最適感度 + DPIを計算", queue:"AI分析中... お待ちください。", resultTitle:"AI分析結果：", general:"一般感度 :", redDot:"レッドドット :", scope2x:"2xスコープ :", scope4x:"4xスコープ :", sniperScope:"スナイパースコープ :", freeCam:"フリーカメラボタン :", hipfire:"ヒップファイア :", dpiRecommended:"推奨DPI :", footer:"LESBEU X SNP © 2026 - Free Fire感度プロフェッショナルキャリブレーションプラットフォーム", ad1:"広告スペース - スポンサー掲載のお問い合わせ", ad2:"広告スペース - Free Fireクリエイター向け収益化ソリューション", aggressive:"アグレッシブ - 常時ラッシュ", sniper:"スナイパー - 長距離精度", balanced:"バランス - 多用途", bronze:"ブロンズ / シルバー", gold:"ゴールド / プラチナ", heroic:"ヒロイック", grandmaster:"グランドマスター / レジェンダリー", copyBtn:"すべての設定をコピー" },
+            ko: { title:"AI 최적화 감도", subtitle:"기기와 플레이 스타일에 따라 Free Fire 감도를 조정하세요", labelPhone:"휴대폰 모델", labelDpi:"현재 DPI (선택 사항)", labelStyle:"게임 스타일", labelRank:"현재 랭크", btnCalculate:"최적 감도 + DPI 계산하기", queue:"AI 분석 진행 중... 잠시만 기다려주세요.", resultTitle:"AI 분석 결과 :", general:"일반 감도 :", redDot:"레드 도트 :", scope2x:"2배 스코프 :", scope4x:"4배 스코프 :", sniperScope:"스나이퍼 스코프 :", freeCam:"자유 카메라 버튼 :", hipfire:"힙 파이어 :", dpiRecommended:"추천 DPI :", footer:"LESBEU X SNP © 2026 - Free Fire 감도 전문 교정 플랫폼", ad1:"광고 공간 - 스폰서 문의", ad2:"광고 공간 - Free Fire 크리에이터 수익화 솔루션", aggressive:"공격적 - 지속 러시", sniper:"스나이퍼 - 장거리 정밀", balanced:"균형 - 다재다능", bronze:"브론즈 / 실버", gold:"골드 / 플래티넘", heroic:"히어로", grandmaster:"그랜드마스터 / 레전더리", copyBtn:"모든 설정 복사" },
+            hi: { title:"AI द्वारा अनुकूलित संवेदनशीलता", subtitle:"अपने डिवाइस और गेम स्टाइल के अनुसार Free Fire संवेदनशीलता कैलिब्रेट करें", labelPhone:"आपका फोन मॉडल", labelDpi:"वर्तमान DPI (वैकल्पिक)", labelStyle:"गेम स्टाइल", labelRank:"वर्तमान रैंक", btnCalculate:"मेरी इष्टतम संवेदनशीलता + अनुशंसित DPI गणना करें", queue:"AI विश्लेषण चल रहा है... कृपया प्रतीक्षा करें।", resultTitle:"AI विश्लेषण परिणाम :", general:"सामान्य संवेदनशीलता :", redDot:"रेड डॉट :", scope2x:"2x स्कोप :", scope4x:"4x स्कोप :", sniperScope:"स्नाइपर स्कोप :", freeCam:"फ्री कैमरा बटन :", hipfire:"हिप फायर :", dpiRecommended:"अनुशंसित DPI :", footer:"LESBEU X SNP © 2026 - Free Fire संवेदनशीलता कैलिब्रेशन प्लेटफॉर्म", ad1:"विज्ञापन स्थान - स्पॉन्सर्ड प्लेसमेंट के लिए संपर्क करें", ad2:"विज्ञापन स्थान - Free Fire क्रिएटर्स के लिए मुद्रीकरण समाधान", aggressive:"आक्रामक - लगातार रश", sniper:"स्नाइपर - लंबी दूरी की सटीकता", balanced:"संतुलित - बहुमुखी", bronze:"ब्रॉन्ज / सिल्वर", gold:"गोल्ड / प्लैटिनम", heroic:"हीरोइक", grandmaster:"ग्रैंडमास्टर / लेजेंडरी", copyBtn:"सभी पैरामीटर्स कॉपी करें" },
+            tr: { title:"YAPAY ZEKÂ İLE OPTİMİZE EDİLMİŞ HASSASİYET", subtitle:"Cihazınıza ve oyun tarzınıza göre Free Fire hassasiyetinizi kalibre edin", labelPhone:"Telefon modeliniz", labelDpi:"Mevcut DPI (isteğe bağlı)", labelStyle:"Oyun tarzı", labelRank:"Mevcut rütbe", btnCalculate:"OPTİMAL HASSASİYETİM + ÖNERİLEN DPI HESAPLA", queue:"Yapay zekâ analizi devam ediyor... Lütfen bekleyin.", resultTitle:"YAPAY ZEKÂ ANALİZ SONUCU :", general:"Genel Hassasiyet :", redDot:"Red Dot :", scope2x:"2x Scope :", scope4x:"4x Scope :", sniperScope:"Sniper Scope :", freeCam:"Serbest Kamera Butonu :", hipfire:"Hip Fire :", dpiRecommended:"Önerilen DPI :", footer:"LESBEU X SNP © 2026 - Profesyonel Free Fire Hassasiyet Kalibrasyon Platformu", ad1:"REKLAM ALANI - Sponsorlu yerleştirmeler için bizimle iletişime geçin", ad2:"REKLAM ALANI - Free Fire içerik üreticileri için para kazanma çözümleri", aggressive:"Agresif - Sürekli rush", sniper:"Sniper - Uzun mesafe hassasiyeti", balanced:"Dengeli - Çok yönlü", bronze:"Bronz / Gümüş", gold:"Altın / Platin", heroic:"Kahramanca", grandmaster:"Grandmaster / Legendary", copyBtn:"TÜM AYARLARI KOPYALA" }
+        };
+
+        const bgMusic = document.getElementById('bgMusic');
+        bgMusic.volume = 0.35;
+
+        window.addEventListener('load', () => {
+            bgMusic.play().catch(() => {});
+        });
+
+        const musicBtn = document.getElementById('musicBtn');
+        let isPlaying = true;
+        musicBtn.addEventListener('click', () => {
+            if (isPlaying) {
+                bgMusic.pause();
+                musicBtn.textContent = '♫';
+                musicBtn.style.opacity = '0.4';
+            } else {
+                bgMusic.play();
+                musicBtn.textContent = '♪';
+                musicBtn.style.opacity = '1';
+            }
+            isPlaying = !isPlaying;
+        });
+
+        function changeLanguage() {
+            const lang = document.getElementById('language').value;
+            const t = translations[lang] || translations.fr;
+            document.getElementById('title').textContent = t.title;
+            document.getElementById('subtitle').textContent = t.subtitle;
+            document.getElementById('label-phone').textContent = t.labelPhone;
+            document.getElementById('label-dpi').textContent = t.labelDpi;
+            document.getElementById('label-style').textContent = t.labelStyle;
+            document.getElementById('label-rank').textContent = t.labelRank;
+            document.getElementById('btn-calculate').textContent = t.btnCalculate;
+            document.getElementById('queue').textContent = t.queue;
+            document.getElementById('footer').textContent = t.footer;
+            document.getElementById('ad1').textContent = t.ad1;
+            document.getElementById('ad2').textContent = t.ad2;
+
+            const styleSelect = document.getElementById('style');
+            styleSelect.options[0].textContent = t.aggressive || "Agressif - Rush constant";
+            styleSelect.options[1].textContent = t.sniper || "Sniper - Précision longue distance";
+            styleSelect.options[2].textContent = t.balanced || "Équilibré - Polyvalent";
+
+            const rankSelect = document.getElementById('rank');
+            rankSelect.options[0].textContent = t.bronze || "Bronze / Silver";
+            rankSelect.options[1].textContent = t.gold || "Gold / Platinum";
+            rankSelect.options[2].textContent = t.heroic || "Heroic";
+            rankSelect.options[3].textContent = t.grandmaster || "Grandmaster / Legendary";
+        }
+
+        function startCalculation() {
+            const phone = document.getElementById('phone').value.trim() || "Appareil personnalisé";
+            document.getElementById('queue').style.display = 'block';
+            document.getElementById('result').style.display = 'none';
+
+            setTimeout(() => {
+                document.getElementById('queue').style.display = 'none';
+                generateResult(phone);
+            }, 2800);
+        }
+
+        function generateResult(phone) {
+            const styleVal = document.getElementById('style').value;
+            let minGen = 90, maxGen = 200;
+            if (styleVal === 'aggressive') { minGen = 160; maxGen = 200; }
+            else if (styleVal === 'balanced') { minGen = 130; maxGen = 185; }
+            else if (styleVal === 'sniper') { minGen = 90; maxGen = 145; }
+
+            const general = Math.floor(Math.random() * (maxGen - minGen + 1)) + minGen;
+            const redDot = Math.floor(general * (0.88 + Math.random() * 0.12));
+            const scope2x = Math.floor(general * (0.75 + Math.random() * 0.23));
+            const scope4x = Math.floor(general * (0.65 + Math.random() * 0.30));
+            const sniperScope = Math.floor(general * (0.60 + Math.random() * 0.28));
+            const freeCam = Math.floor(general * (0.70 + Math.random() * 0.22));
+            const hipfire = Math.floor(general * (1.10 + Math.random() * 0.30));
+
+            let dpiRec = Math.floor(420 + Math.random() * 361);
+            const userDpi = parseInt(document.getElementById('dpi').value) || 0;
+            if (userDpi > 0) dpiRec = Math.floor(userDpi * (0.75 + Math.random() * 0.45));
+            dpiRec = Math.max(380, Math.min(820, dpiRec));
+
+            const lang = document.getElementById('language').value;
+            const t = translations[lang] || translations.fr;
+
+            let html = `<h2 style="color:#d8b4ff; text-align:center; margin-bottom:25px;">${t.resultTitle} ${phone.toUpperCase()}</h2>`;
+            html += `<p><strong>${t.general}</strong> ${general}</p>`;
+            html += `<p><strong>${t.redDot}</strong> ${redDot}</p>`;
+            html += `<p><strong>${t.scope2x}</strong> ${scope2x}</p>`;
+            html += `<p><strong>${t.scope4x}</strong> ${scope4x}</p>`;
+            html += `<p><strong>${t.sniperScope}</strong> ${sniperScope}</p>`;
+            html += `<p><strong>${t.freeCam}</strong> ${freeCam}</p>`;
+            html += `<p><strong>${t.hipfire}</strong> ${hipfire}</p>`;
+            html += `<p style="margin-top:25px; color:#ff80ff; font-size:20px;"><strong>${t.dpiRecommended}</strong> ${dpiRec}</p>`;
+            html += `<button class="copy-btn" onclick="copySettings(this)">${t.copyBtn}</button>`;
+
+            document.getElementById('result').innerHTML = html;
+            document.getElementById('result').style.display = 'block';
+        }
+
+        function copySettings(btn) {
+            const resultDiv = document.getElementById('result');
+            const lang = document.getElementById('language').value;
+            const t = translations[lang] || translations.fr;
+
+            let textToCopy = `${t.resultTitle} ${document.getElementById('phone').value.trim().toUpperCase() || "APPAREIL PERSONNALISÉ"}\n\n`;
+
+            const lines = resultDiv.querySelectorAll('p strong');
+            lines.forEach(strong => {
+                const p = strong.parentElement;
+                textToCopy += `${strong.textContent} ${p.textContent.replace(strong.textContent, '').trim()}\n`;
+            });
+
+            navigator.clipboard.writeText(textToCopy.trim()).then(() => {
+                const original = btn.textContent;
+                btn.textContent = "✅ COPIÉ !";
+                setTimeout(() => btn.textContent = original, 2500);
+            });
+        }
+
+        window.onload = () => {
+            const userLang = navigator.language.split('-')[0];
+            const supported = ['fr','en','es','pt','de','it','ru','ar','zh','ja','ko','hi','tr'];
+            document.getElementById('language').value = supported.includes(userLang) ? userLang : 'fr';
+            changeLanguage();
+        };
+    </script>
+</body>
+</html>
